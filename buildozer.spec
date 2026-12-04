@@ -1,4 +1,5 @@
 [app]
+title = GrabPanel
 package.name = grabpanel
 package.domain = org.grabpanel
 source.dir = .
