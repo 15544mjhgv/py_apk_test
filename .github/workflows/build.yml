@@ -1,19 +1,16 @@
-name: Build APK
-on: push
-jobs:
-  build:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install deps
-        run: |
-          sudo apt update
-          sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip3 install --upgrade pip buildozer
-      - name: Build APK
-        run: buildozer android debug
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: apk-file
-          path: bin/*.apk
+[app]
+package.name = grabpanel
+package.domain = org.grabpanel
+source.dir = .
+source.include_exts = py,png,jpg,html,css,js
+version = 0.1
+
+requirements = python3,flask,requests
+orientation = portrait
+os.python = python3
+
+android.permissions = INTERNET
+android.api = 33
+android.ndk = 25b
+android.sdk = 24
+p4a.branch = master
